@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Signing out…</title>
+<style>body{background:#0a0b0d;color:#7d7f7a;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;font-size:13px}</style>
+</head>
+<body>
+Signing out…
+<script src="https://static.zohocdn.com/catalyst/sdk/js/4.6.2/catalystWebSDK.js"></script>
+<script src="/__catalyst/sdk/init.js"></script>
+<script>
+  try {
+    catalyst.auth.signOut(window.location.origin + "/app/login.html");
+  } catch (e) {
+    window.location.replace("/app/login.html");
+  }
+  // safety net if signOut doesn't redirect
+  setTimeout(function () { window.location.replace("/app/login.html"); }, 4000);
+</script>
+</body>
+</html>

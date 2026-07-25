@@ -1,0 +1,6 @@
+{
+  "name": "prahari_client",
+  "version": "1.0.0",
+  "homepage": "app",
+  "login_redirect": "index.html"
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PRAHARI — Architecture</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+  body { background:#0a0b0d; color:#f4f4f2; padding:40px; min-height:100vh; }
+  .slide { max-width:1150px; margin:0 auto; }
+  h1 { font-size:26px; letter-spacing:.5px; }
+  .sub { color:#7d7f7a; font-size:13px; margin-bottom:28px; }
+  .row { display:flex; gap:14px; align-items:stretch; margin-bottom:0; }
+  .col { flex:1; }
+  .box { background:#131417; border:1px solid #24262c; border-radius:10px; padding:14px 16px; }
+  .box h3 { font-size:13px; margin-bottom:2px; }
+  .box p { font-size:11px; color:#7d7f7a; line-height:1.45; }
+  .zoho { border-color:#3987e5; box-shadow:0 0 18px rgba(57,135,229,.12); position:relative; }
+  .zoho::after { content:"ZOHO CATALYST"; position:absolute; top:-8px; right:10px; font-size:8px; font-weight:800; letter-spacing:1px; color:#3987e5; background:#0a0b0d; padding:0 6px; }
+  .ai { border-color:#9085e9; box-shadow:0 0 18px rgba(144,133,233,.12); }
+  .arrow { display:flex; justify-content:center; color:#34373f; font-size:20px; padding:6px 0; }
+  .arrow span { color:#7d7f7a; font-size:10px; margin-left:8px; align-self:center; }
+  .pill { display:inline-block; font-size:10px; border:1px solid #24262c; background:#1a1c21; color:#b8b9b4; border-radius:5px; padding:2px 8px; margin:2px 3px 0 0; }
+  .safeguard { margin-top:22px; border-left:3px solid #199e70; background:#131417; padding:10px 14px; font-size:11px; color:#b8b9b4; border-radius:0 8px 8px 0; }
+  .split { display:flex; gap:14px; }
+  .foot { margin-top:18px; font-size:10px; color:#7d7f7a; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <h1>🛡 PRAHARI — Architecture</h1>
+  <div class="sub">AI Investigation Co-pilot for Karnataka State Police · 100% deployed on Zoho Catalyst (India DC) · live at prahari-60074831331.development.catalystserverless.in</div>
+
+  <div class="row">
+    <div class="col box zoho">
+      <h3>Web Client Hosting</h3>
+      <p>Next.js 14 static app · dark/light themes · command palette · voice input (Web Speech) · print-to-PDF briefs</p>
+      <span class="pill">Dashboard</span><span class="pill">Co-pilot panel</span><span class="pill">Chat</span><span class="pill">Network graph</span><span class="pill">GIS map</span>
+    </div>
+    <div class="col box zoho" style="max-width:230px">
+      <h3>Authentication</h3>
+      <p>Catalyst embedded sign-in · officer identity flows into every audit record</p>
+    </div>
+  </div>
+
+  <div class="arrow">↓ <span>HTTPS · /server/prahari_api</span></div>
+
+  <div class="box zoho">
+    <h3>Serverless Functions — Advanced I/O (Node.js / Express)</h3>
+    <p>One API, eight routes. The co-pilot pipeline: case context → gap detection → explainable similarity scoring (TF-IDF + geo + time + shared-accused, every score carries reasons[]) → GLM reasoning → audit write. Degrades gracefully: if AI fails, the deterministic layer still answers.</p>
+    <span class="pill">/copilot ⭐</span><span class="pill">/chat (NL→query)</span><span class="pill">/graph</span><span class="pill">/heatmap</span><span class="pill">/cases</span><span class="pill">/audit</span><span class="pill">/whoami</span>
+  </div>
+
+  <div class="arrow">↓ <span>ZCQL + Data Store SDK</span></div>
+
+  <div class="split">
+    <div class="col box zoho">
+      <h3>Data Store — 29 tables, 4,700+ rows</h3>
+      <p>Schema-exact mirror of the official KSP FIR ER design (CaseMaster, Accused, Victim, ActSectionAssociation, ArrestSurrender, ChargesheetDetails…) + PRAHARI intelligence tables: InvestigationChecklist, CopilotAuditLog.</p>
+    </div>
+    <div class="col box ai">
+      <h3>QuickML — GLM-4.7-Flash (30B MoE)</h3>
+      <p>Generative reasoning layer: evidence-cited recommendations, risk indicators, natural-language → structured crime query, conversational answers. OAuth via Zoho Accounts (India DC).</p>
+    </div>
+  </div>
+
+  <div class="safeguard">
+    <b style="color:#199e70">Trust by design:</b> every AI recommendation cites its evidence (no black box) · every run is logged to an immutable audit trail with officer identity · caste/religion attributes are structurally excluded from all AI code paths.
+  </div>
+
+  <div class="foot">
+    <span>Roadmap on-platform: Catalyst Circuits (scheduled early-warning scans) · Zia OCR (handwritten FIR digitization) · Cron + Push (patrol alerts)</span>
+    <span>Zoho Cliqtrix / Catalyst Hackathon 2026</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# secrets — never commit
+.env
+.env.*
+self_client*.json
+.catalystrc
+functions/prahari_api/catalyst-config.json
+
+# dependencies
+node_modules/
+client/node_modules/
+functions/prahari_api/node_modules/
+
+# build output
+client/.next/
+client/out/
+.next/
+
+# generated data (regenerate via scripts/*)
+seed-output/
+
+# misc
+*.log
+.DS_Store
+Thumbs.db

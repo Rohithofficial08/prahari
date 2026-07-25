@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRAHARI — Officer Sign In</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f4f1;
+      color: #0b0b0b;
+      min-height: 100vh;
+      display: flex;
+    }
+    /* left brand panel */
+    .brand {
+      width: 42%;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 90% -10%, rgba(57,135,229,.16), transparent 60%),
+        radial-gradient(700px 500px at -10% 110%, rgba(144,133,233,.10), transparent 60%),
+        #0a0b0d;
+      color: #f4f4f2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+    }
+    .logo { display: flex; align-items: center; gap: 14px; }
+    .logo-mark {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(57,135,229,.15);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 28px rgba(57,135,229,.3);
+      font-size: 24px;
+    }
+    .logo h1 { font-size: 20px; letter-spacing: 1px; }
+    .logo .t { font-size: 11px; color: #7d7f7a; }
+    .pitch h2 { font-size: 26px; line-height: 1.3; font-weight: 700; margin-bottom: 14px; }
+    .pitch h2 em { color: #3987e5; font-style: normal; }
+    .pitch p { font-size: 13px; color: #b8b9b4; line-height: 1.6; max-width: 380px; }
+    .points { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .pt { display: flex; gap: 10px; font-size: 12px; color: #b8b9b4; align-items: flex-start; }
+    .pt b { color: #f4f4f2; font-weight: 600; }
+    .pt .ic { color: #199e70; font-weight: 700; }
+    .legal { font-size: 10px; color: #7d7f7a; line-height: 1.5; }
+
+    /* right auth panel */
+    .auth {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .auth-inner { width: 100%; max-width: 400px; }
+    .auth-head { margin-bottom: 18px; }
+    .auth-head h3 { font-size: 20px; margin-bottom: 4px; }
+    .auth-head p { font-size: 12.5px; color: #52514e; }
+    .widget {
+      background: #ffffff;
+      border: 1px solid #e1e0d9;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(20,20,15,.08);
+      padding: 8px;
+      min-height: 340px;
+    }
+    #loginDiv { min-height: 324px; }
+    .spin { text-align: center; padding: 120px 20px; color: #898781; font-size: 12.5px; line-height: 1.6; }
+    .guest {
+      margin-top: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 13px; color: #52514e; text-decoration: none;
+      padding: 12px; border: 1px solid #d8d7cf; border-radius: 10px;
+      background: #fbfbf9; transition: all .15s; font-weight: 500;
+    }
+    .guest:hover { border-color: #2a78d6; color: #2a78d6; }
+    .note { margin-top: 14px; font-size: 10.5px; color: #898781; text-align: center; line-height: 1.5; }
+    @media (max-width: 860px) { .brand { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <div class="logo">
+      <div class="logo-mark">🛡</div>
+      <div>
+        <h1>PRAHARI</h1>
+        <div class="t">Karnataka State Police · Investigation Intelligence</div>
+      </div>
+    </div>
+
+    <div class="pitch">
+      <h2>Every investigator deserves a <em>senior detective</em> beside them.</h2>
+      <p>PRAHARI reasons over every FIR continuously — surfacing investigation gaps, linked cases across jurisdictions, and repeat offenders, before anyone asks.</p>
+      <div class="points">
+        <div class="pt"><span class="ic">✓</span><span><b>Explainable</b> — every recommendation cites its evidence</span></div>
+        <div class="pt"><span class="ic">✓</span><span><b>Accountable</b> — every AI action logged against officer identity</span></div>
+        <div class="pt"><span class="ic">✓</span><span><b>Bias-safe</b> — protected attributes excluded from all reasoning</span></div>
+      </div>
+    </div>
+
+    <div class="legal">Authorized personnel only. Access is monitored and audited.<br/>Built on Zoho Catalyst · QuickML GLM-4.7-Flash</div>
+  </div>
+
+  <div class="auth">
+    <div class="auth-inner">
+      <div class="auth-head">
+        <h3>Officer Sign In</h3>
+        <p>Use your registered department credentials.</p>
+      </div>
+      <div class="widget">
+        <div id="loginDiv"><div class="spin">Loading secure sign-in…</div></div>
+      </div>
+      <a class="guest" href="/app/index.html">Continue in demo mode →</a>
+      <div class="note">Sign-in is powered by Zoho Catalyst Authentication.<br/>In demo mode, audit entries are attributed to the demo officer account.</div>
+    </div>
+  </div>
+
+  <script src="https://static.zohocdn.com/catalyst/sdk/js/4.6.2/catalystWebSDK.js"></script>
+  <script src="/__catalyst/sdk/init.js"></script>
+  <script>
+    try {
+      // already signed in? go straight to the app, never render the widget
+      catalyst.auth.isUserAuthenticated().then(function () {
+        window.location.replace("/app/index.html");
+      }).catch(function () {
+        catalyst.auth.signIn("loginDiv", {
+          service_url: "/app/postlogin.html",
+        });
+      });
+      // if the widget doesn't materialize (auth not enabled yet), show guidance
+      setTimeout(function () {
+        var d = document.getElementById("loginDiv");
+        if (d && d.innerText.indexOf("Loading secure sign-in") !== -1) {
+          d.innerHTML = '<div class="spin">Sign-in service is not enabled for this environment yet.<br/><br/>Use <b>demo mode</b> below — the system remains fully functional.</div>';
+        }
+      }, 5000);
+    } catch (e) {
+      document.getElementById("loginDiv").innerHTML =
+        '<div class="spin">Sign-in unavailable.<br/>Continue in demo mode below.</div>';
+    }
+  </script>
+</body>
+</html>

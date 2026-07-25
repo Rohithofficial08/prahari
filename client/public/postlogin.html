@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Signing in…</title></head>
+<body style="background:#0a0b0d">
+<script>
+  // Loaded inside the auth iframe after sign-in: break out to the real app.
+  var target = "/app/index.html";
+  if (window.top !== window.self) window.top.location.href = target;
+  else window.location.replace(target);
+</script>
+</body>
+</html>

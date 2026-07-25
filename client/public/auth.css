@@ -1,0 +1,60 @@
+/* PRAHARI — custom styling injected into the Catalyst embedded auth iframe */
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  background: #ffffff !important;
+  color: #0b0b0b !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  border: 1px solid #d8d7cf !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  font-size: 13px !important;
+  background: #fbfbf9 !important;
+  color: #0b0b0b !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+input:focus {
+  border-color: #2a78d6 !important;
+}
+
+button,
+input[type="submit"],
+.signin-button,
+.btn,
+.button {
+  background: #2a78d6 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 10px 16px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+button:hover,
+input[type="submit"]:hover {
+  background: #1c5cab !important;
+}
+
+label {
+  font-size: 12px !important;
+  color: #52514e !important;
+  font-weight: 500 !important;
+}
+
+a {
+  color: #2a78d6 !important;
+  font-size: 12px !important;
+  text-decoration: none !important;
+}
+a:hover { text-decoration: underline !important; }
+
+h1, h2, h3 {
+  color: #0b0b0b !important;
+  font-weight: 700 !important;
+}

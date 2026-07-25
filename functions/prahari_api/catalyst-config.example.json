@@ -1,0 +1,18 @@
+{
+  "deployment": {
+    "name": "prahari_api",
+    "stack": "node18",
+    "type": "advancedio",
+    "env_variables": {
+      "ZOHO_CLIENT_ID": "<your Zoho Self Client ID>",
+      "ZOHO_CLIENT_SECRET": "<your Zoho Self Client Secret>",
+      "ZOHO_REFRESH_TOKEN": "<OAuth refresh token, scopes: ZohoCatalyst.tables.ALL, ZohoCatalyst.tables.columns.ALL, ZohoCatalyst.tables.rows.ALL, QuickML.deployment.READ>",
+      "ZC_PROJECT_ID": "<your Catalyst project id>",
+      "ZC_ORG": "<your Catalyst org id>",
+      "GLM_MODEL": "crm-di-glm47b_30b_it"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

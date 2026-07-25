@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "source": "functions",
+    "targets": ["prahari_api"]
+  },
+  "client": {
+    "source": "client/out",
+    "url_prefix": "/app"
+  }
+}
